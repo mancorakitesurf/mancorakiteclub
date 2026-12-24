@@ -85,7 +85,7 @@ function BuildPage() {
     const rentalsList = rentals.map((rental) => {
       const info = getRentalById(rental.rentalId)
       const price = getRentalPrice(rental.rentalId, rental.days)
-      return `• ${info ? t(info.labelKey) : rental.rentalId} (${rental.days} ${t('messages.build.daysLabel')}) — $${price}`
+      return `• ${info ? t(info.labelKey) : rental.rentalId} (${rental.days} ${rental.days === 1 ? ({ es: 'día', fr: 'jour' }[currentLang] || 'day') : t('messages.build.daysLabel')}) — $${price}`
     })
     const rentalsText = rentalsList.length > 0
       ? rentalsList.join('\n')
@@ -137,8 +137,8 @@ function BuildPage() {
   return (
     <div className="min-h-screen bg-[#0e1b17]">
       <SEO
-        titleKey="build.heroTitle1"
-        descKey="build.heroSubtitle"
+        titleKey="seo.buildTitle"
+        descKey="seo.buildDesc"
         titleFallback="Build Your Trip | Máncora Kite Club"
         canonicalPath={currentLang === 'en' ? '/build' : `/${currentLang === 'fr' ? 'fr' : 'esp'}/build`}
         hreflang={{ en: '/build', es: '/esp/build', fr: '/fr/build', default: '/build' }}

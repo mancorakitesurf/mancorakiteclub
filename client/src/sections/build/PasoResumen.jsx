@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { componentImages } from '../../config/images.js'
 import { useI18n } from '../../app/providers/i18nContext.js'
-import { ACTIVIDADES, calcularPrecio, getPackageById, getRentalById, getRentalPrice } from './buildData.js'
+import { ACTIVIDADES, getPrecioNoche, calcularPrecio, getPackageById, getRentalById, getRentalPrice } from './buildData.js'
 import { SlotNumber, StepHeading } from './BuildUI.jsx'
 import { useTripBuilderStore } from '../../store/useTripBuilderStore.js'
 
@@ -69,7 +69,7 @@ export default function PasoResumen({ headingIndex = 5, selectedPackages, rental
                 </div>
                 <div className="text-right">
                   <span className="block text-2xl font-black leading-none">MNC</span>
-                  <span className="block text-[8px] text-white/50 tracking-wider uppercase mt-1">{t('stay.location') || 'Máncora'}</span>
+                  <span className="block text-[8px] text-white/50 tracking-wider uppercase mt-1">Máncora, Perú</span>
                 </div>
               </div>
 
@@ -115,7 +115,7 @@ export default function PasoResumen({ headingIndex = 5, selectedPackages, rental
                 <div key={item.activity.id} className="space-y-2 pl-4">
                   <div className="flex justify-between text-sm">
                     <span className="text-white/40">{item.activity.label}</span>
-                    <span className="text-xs text-white/30">{item.packages.length} {t('build.packagesSelected')}</span>
+                    <span className="text-xs text-white/30">{item.packages.length} {item.packages.length === 1 ? ({ es: 'paquete', fr: 'forfait' }[currentLang] || 'package') : t('build.packagesSelected')}</span>
                   </div>
                   {item.packages.map((pkg) => {
                     const info = getPackageById(pkg.packageId)
@@ -138,13 +138,13 @@ export default function PasoResumen({ headingIndex = 5, selectedPackages, rental
                 return (
                   <div key={rental.rentalId} className="flex justify-between text-sm pl-4">
                     <span className="text-white/40">{info ? t(info.labelKey) : rental.rentalId}</span>
-                    <span className="font-bold text-white">{rental.days} {t('build.days')} · ${price}</span>
+                    <span className="font-bold text-white">{rental.days} {rental.days === 1 ? ({ es: 'día', fr: 'jour' }[currentLang] || 'day') : t('build.days')} · ${price}</span>
                   </div>
                 )
               })}
               <div className="flex justify-between text-sm">
                 <span className="text-white/50">{t('build.nights')}</span>
-                <span className="font-bold text-white">{noches} {t('build.nights')}</span>
+                <span className="font-bold text-white">{noches ? <> {noches} {t('build.nights')} × ${getPrecioNoche(personas)} = ${noches * getPrecioNoche(personas)}</> : t('messages.build.noStay')}</span>
               </div>
               <div className="flex justify-between text-sm">
                 <span className="text-white/50">{t('build.extrasLabel')}</span>

@@ -26,7 +26,7 @@
     "title": "Servicios",
     "kitesurf": "Lecciones de Kitesurf",
     "wingfoil": "Lecciones de Wingfoil",
-    "rentals": "Rentales",
+    "rentals": "Alquileres",
     "trips": "Viajes y Downwinds",
     "surf": "Lecciones de Surf",
     "sup": "Lecciones de SUP / Paddle",
@@ -855,7 +855,7 @@
       "sectionTrip": "Mi Viaje",
       "labelActivities": "Actividades:",
       "labelPackages": "Paquetes:",
-      "labelRentals": "Rentales:",
+      "labelRentals": "Alquileres:",
       "labelStay": "Hospedaje:",
       "labelExtras": "Extras:",
       "sectionContact": "Contacto",
@@ -865,11 +865,11 @@
       "closing": "¡Me encantaría coordinar los detalles!",
       "noneActivities": "Sin actividades seleccionadas",
       "nonePackages": "Sin paquetes seleccionados",
-      "noneRentals": "Sin rentales seleccionados",
+      "noneRentals": "Sin alquileres seleccionados",
       "noneExtras": "Sin extras seleccionados",
       "noStay": "Sin hospedaje seleccionado",
       "nightsLabel": "noches",
-      "daysLabel": "dias",
+      "daysLabel": "días",
       "hoursShort": "h",
       "notProvided": "No indicado",
       "guestSingular": "persona",
@@ -908,14 +908,14 @@
     "removePackage": "Quitar",
     "packagesSelected": "paquetes",
     "packagesLabel": "Paquetes",
-    "rentalsLabel": "Rentales",
+    "rentalsLabel": "Alquileres",
     "rentalTitle": "Rental de Equipo",
     "rentalSub": "Selecciona la duracion de tu rental",
     "rentalOptionalSub": "Opcional: agrega equipo solo si ya sabes navegar o quieres más tiempo en el agua.",
-    "selectRentalDays": "Selecciona dias",
+    "selectRentalDays": "Selecciona días",
     "removeRental": "Quitar rental",
     "packageIncludes": "Incluye",
-    "maxParticipants": "Max participantes:",
+    "maxParticipants": "Máximo de participantes:",
     "level": {
       "beginner": "Principiante",
       "intermediate": "Intermedio",
@@ -927,7 +927,7 @@
         "board": "Tabla incluida",
         "instructor": "Instructor certificado",
         "safety": "Seguridad y radio",
-        "progression": "Progresion guiada"
+        "progression": "Progresión guiada"
       },
       "kitesurf": {
         "discovery": {
@@ -971,7 +971,7 @@
           "description": "Tu primer take off con técnica básica y seguridad."
         },
         "progress": {
-          "name": "Surf Progresion",
+          "name": "Surf Progresión",
           "description": "Refuerza remada, postura y lectura de olas."
         },
         "intensive": {

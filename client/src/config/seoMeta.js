@@ -1,4 +1,4 @@
-export const SITE_URL = 'https://www.mancorakiteclub.com'
+export const SITE_URL = 'https://mancorakiteclub.com'
 
 export const OG_IMAGES = Object.freeze({
   home: '/og/home.webp',

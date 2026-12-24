@@ -195,9 +195,13 @@ function toOutputIndex(routePath) {
 async function writeRouteHtml(baseHtml, routePath, meta, metaKey = '', post = null) {
   const outputPath = toOutputIndex(routePath)
   await mkdir(path.dirname(outputPath), { recursive: true })
-  await writeFile(outputPath, injectMetaAndSchemas(baseHtml, routePath, meta, metaKey, post), 'utf8')
+  await writeFile(outputPath, injectMetaAndSchemas(baseHtml.replace('<html lang="en">', `<html lang="${getLangFromPath(routePath)}">`), routePath, meta, metaKey, post), 'utf8')
 }
 
+const translations = {}
+for (const lang of ['es', 'fr', 'en']) {
+  translations[lang] = JSON.parse(await readFile(path.join(clientRoot, 'src/i18n', lang + '.json'), 'utf8')).seo
+}
 const baseHtml = await readFile(indexPath, 'utf8')
 
 // 1. Generate root path
@@ -207,7 +211,12 @@ await writeRouteHtml(baseHtml, '/', DEFAULT_SEO, 'home')
 let generatedCount = 1
 for (const [key, meta] of Object.entries(PAGE_SEO)) {
   for (const routePath of meta.paths) {
-    await writeRouteHtml(baseHtml, routePath, meta, key)
+    const seo = translations[getLangFromPath(routePath)]
+    const prefix = key === 'services' ? 'classes' : key
+    await writeRouteHtml(baseHtml, routePath, {
+      ...meta, title: seo[prefix + 'Title'] || meta.title,
+      description: seo[prefix + 'Desc'] || meta.description,
+    }, key)
     generatedCount++
   }
 }

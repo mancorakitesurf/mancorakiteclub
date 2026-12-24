@@ -71,7 +71,7 @@ export default function PasoPersonaliza({
                   <p className="text-[9px] font-bold uppercase tracking-[0.25em] text-white/35">
                     {t('build.stay')}
                   </p>
-                  <p className="mt-1.5 text-sm font-black text-white">{noches} {t('build.nights')}</p>
+                  <p className="mt-1.5 text-sm font-black text-white">{noches ? <> {noches} {t('build.nights')}</> : t('messages.build.noStay')}</p>
                 </div>
               </div>
               <div className="relative overflow-hidden rounded-xl border border-white/8 bg-white/[0.04] p-3">

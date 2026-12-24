@@ -3,4 +3,4 @@ Allow: /
 Disallow: /loading
 Disallow: /api/
 
-Sitemap: https://www.mancorakiteclub.com/sitemap.xml
+Sitemap: https://mancorakiteclub.com/sitemap.xml

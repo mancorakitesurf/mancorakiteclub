@@ -22,7 +22,7 @@ const initialState = {
   paso: INITIAL_STEP,
   selectedPackages: [],
   rentals: [],
-  noches: 3,
+  noches: 0,
   fechaInicio: getTodayString(),
   personas: 1,
   extras: [],

@@ -180,8 +180,22 @@ export default function PasoNoches({ noches, setNoches, personas, setPersonas })
 
   return (
     <div>
-      <StepHeading index={3} title={t('build.howManyNights')} subtitle={t('build.howManyNightsSub')} />
+      <StepHeading index={2} title={t('build.howManyNights')} subtitle={t('build.howManyNightsSub')} />
 
+      <div className="mb-6 grid grid-cols-2 gap-3">
+        {[false, true].map(include => (
+          <button key={String(include)} type="button" aria-pressed={include === (noches > 0)}
+            className="rounded-xl border border-white/20 px-3 py-4 font-bold text-white aria-pressed:bg-[#b7e28a] aria-pressed:text-black"
+            onClick={() => {
+              if (include !== (noches > 0)) setNoches(include ? NOCHES_OPTIONS[0] : 0)
+              if (!include) setPersonas(1)
+            }}>
+            {include ? ({ es: 'Agregar hospedaje', fr: 'Ajouter un hébergement' }[currentLang] || 'Add accommodation')
+              : ({ es: 'Sin hospedaje', fr: 'Sans hébergement' }[currentLang] || 'No accommodation')}
+          </button>
+        ))}
+      </div>
+      {noches > 0 && <>
       {/* Room Selector Cards */}
       <div className="mb-8">
         <span className="mb-4 block text-xs font-bold uppercase tracking-widest text-white/50">
@@ -451,6 +465,7 @@ export default function PasoNoches({ noches, setNoches, personas, setPersonas })
         </div>
       </div>
 
+      </>}
       <div className="mt-8 flex items-center justify-end gap-2 border-t border-white/5 pt-6">
         <p className="text-sm font-bold text-[#b7e28a]">${noches * precioNoche} USD</p>
         <span className="text-xs text-white/30">{t('build.accommodation')}</span>

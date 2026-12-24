@@ -21,7 +21,7 @@ const rentalImages = {
 }
 
 export default function PasoRental({ headingIndex = 2, rentals, setRentalDays, removeRental }) {
-  const { t } = useI18n()
+  const { t, currentLang } = useI18n()
   const rentalSubtotal = rentals.reduce((sum, rental) => sum + getRentalPrice(rental.rentalId, rental.days), 0)
 
   return (
@@ -66,7 +66,7 @@ export default function PasoRental({ headingIndex = 2, rentals, setRentalDays, r
                         key={duration.days}
                         className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-[10px] font-semibold text-white/60"
                       >
-                        {duration.days} {t('build.days')} · ${duration.price}
+                        {duration.days} {duration.days === 1 ? ({ es: 'día', fr: 'jour' }[currentLang] || 'day') : t('build.days')} · ${duration.price}
                       </span>
                     ))}
                   </div>
